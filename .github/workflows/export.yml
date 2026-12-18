@@ -1,0 +1,49 @@
+# SPDX-FileCopyrightText: The Threadbare Authors
+# SPDX-License-Identifier: MPL-2.0
+name: "Build and Export Game"
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+
+env:
+  GODOT_VERSION: "4.7.2"
+
+jobs:
+  web:
+    name: Build for web
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          # Fetch full history of commits and tags so that git describe --tags works
+          fetch-depth: 0
+
+      - uses: ./.github/actions/lfs-cached-checkout
+
+      - name: Export web build
+        uses: endlessm/godot-export-action@v3
+        with:
+          godot_version: ${{ env.GODOT_VERSION }}
+          export_preset: "Web"
+
+      - name: Upload web artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: web
+          path: build/web
+
+      # This check needs the LFS objects to have been fetched and the project
+      # imported into Godot. Do it here rather than in a separate job to save
+      # time & electrons.
+      - name: Check GDScript diagnostics
+        run: |
+          python tools/check-gdscript-lsp-diagnostics.py --godot build/godot || \
+          echo "::warning::GDScript diagnostics check failed (exit code $?)"
+

@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: The Threadbare Authors
+# SPDX-License-Identifier: MPL-2.0
+~ start
+StoryWeaver: Where am I? What happened?
+StoryWeaver: I should explore to see if I can find anyone else.
+=> END
+
+~ threadling
+Wend WovenWay: StoryWeaver, I'm so glad you've come.
+Wend WovenWay: This was once a thriving village, until the Void came.
+Wend WovenWay: It was gradual at first, so I didn't pay much attention...
+Wend WovenWay: ...and then, before I knew it, I was the only one left.
+Wend WovenWay: If only I could get to Fray's End, I'm sure the Elders would know what to do.
+Wend WovenWay: I'm afraid to make the journey alone. Will you come with me to Fray's End?
+- Yes!
+- OK...
+Wend WovenWay: Great! Follow me!
+do start_threadling_walking()
+=> END

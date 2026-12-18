@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://drm7bwo6gjt83"
+path="res://.godot/imported/calor.dialogue-f76a50d1fdc13d6a7351ff9efa1574a2.tres"
+
+[deps]
+
+source_file="res://scenes/quests/story_quests/santa_on_hawaianas/calor.dialogue"
+dest_files=["res://.godot/imported/calor.dialogue-f76a50d1fdc13d6a7351ff9efa1574a2.tres"]
+
+[params]
+
+defaults=true
